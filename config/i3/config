@@ -370,7 +370,7 @@ exec_always --no-startup-id picom --config ~/.config/picom.conf
 #############################################
 
 # Agente de polkit. Void instala el binario en libexec; la ruta de Arch queda de respaldo.
-exec --no-startup-id sh -c 'for a in /usr/libexec/polkit-gnome-authentication-agent-1 /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1; do [ -x "$a" ] && exec "$a"; done'
+exec --no-startup-id lxpolkit
 
 # PipeWire arranca wireplumber y pipewire-pulse vía /etc/pipewire/pipewire.conf.d/
 exec --no-startup-id pipewire
@@ -406,8 +406,8 @@ exec --no-startup-id ~/Scripts/cambiofondo
 
 # set powersavings for display:
 ##exec --no-startup-id xset s 480 dpms 600 600 600
-# Bloqueo automático plano. El desenfoque queda en el atajo manual (Win+l).
-exec --no-startup-id xautolock -time 5 -locker "i3lock -c 000000"
+xset s 600
+xss-lock -- i3lock -n &
 
 # disable power saving (for example if using xscreensaver)
 #exec --no-startup-id xset -dpms

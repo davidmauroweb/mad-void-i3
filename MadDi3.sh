@@ -264,12 +264,12 @@ base_pkgs=(
 	intel-microcode firmware-linux firmware-iwlwifi firmware-sof-signed
 	intel-media-va-driver-non-free vainfo
 	brightnessctl xserver-xorg-input-libinput bolt fwupd nvme-cli smartmontools
-	xorg xinit lxdm mousepad xarchiver policykit-1-gnome
+	xorg xinit lxdm mousepad xarchiver lxpolkit
 	i3-wm i3blocks i3lock i3status rofi dunst imagemagick feh
 	fonts-font-awesome fonts-noto-core fonts-noto-color-emoji
 	alsa-utils pipewire pipewire-audio pipewire-pulse wireplumber libspa-0.2-bluetooth
 	pamixer bluez pavucontrol upower picom playerctl
-	xterm lxappearance pcmanfm xautolock papirus-icon-theme scrot
+	xterm lxappearance pcmanfm xss-lock papirus-icon-theme scrot
 	stterm sysstat alacritty systemd-timesyncd fish curl git
 )
 
