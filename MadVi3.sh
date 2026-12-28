@@ -321,7 +321,7 @@ echo "1. Abiword + Gnumeric"
 echo "2. Libreoffice"
 echo "3. Sin Paquetes de Oficina"
 read o
-spell="aspell hunspell-es"
+spell="aspell hunspell-es_ES"
 case $o in
 	1)
 		o="abiword gnumeric $spell"
@@ -340,7 +340,7 @@ echo "Navegadores"
 echo "-------------------"
 echo "1. Firefox - recomendado"
 echo "2. Chromium"
-echo "3. Epiphany (navegador web simple)"
+echo "3. Midoripiphany"
 echo "4. Dillo (navegador gráfico minimalista)"
 read w
 case $w in
@@ -352,7 +352,7 @@ case $w in
 		w="chromium"
 		;;
 	3)
-		w="epiphany"
+		w="midoripy"
 		;;
 	4)
 		w="dillo"
