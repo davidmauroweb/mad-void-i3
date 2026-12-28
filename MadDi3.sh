@@ -193,14 +193,17 @@ write_firefox_policy() {
 
 install_docker_ce() {
 	echo "Configurando repositorio oficial de Docker CE para Debian..."
-	sudo apt-get install -y ca-certificates curl gnupg
+	sudo apt-get update
+	sudo apt-get install -y ca-certificates curl
 	sudo install -m 0755 -d /etc/apt/keyrings
-	curl -fsSL https://docker.com | sudo gpg --dearmor --yes -o /etc/apt/keyrings/docker.gpg
-	sudo chmod a+r /etc/apt/keyrings/docker.gpg
+
+	local base_url="https://download.docker.com/linux/debian"
+	sudo curl -fsSL "${base_url}/gpg" -o /etc/apt/keyrings/docker.asc
+	sudo chmod a+r /etc/apt/keyrings/docker.asc
 
 	local codename
 	codename=$(. /etc/os-release && echo "$VERSION_CODENAME")
-	echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://docker.com ${codename} stable" |
+	echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] ${base_url} ${codename} stable" |
 		sudo tee /etc/apt/sources.list.d/docker.list >/dev/null
 
 	sudo apt-get update
