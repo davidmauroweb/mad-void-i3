@@ -400,6 +400,20 @@ for dir in i3 rofi clearine gtk-3.0; do
 done
 chmod +x ~/.config/i3/scripts/power-profiles ~/.config/i3/scripts/ppd-status 2>/dev/null || true
 
+# LXDM usa rutas distintas para su greeter según la distribución.
+lxdm_greeter=""
+for candidate in /usr/lib/lxdm/lxdm-greeter-gtk /usr/libexec/lxdm-greeter-gtk /usr/libexec/lxdm/lxdm-greeter-gtk; do
+	if [ -x "$candidate" ]; then
+		lxdm_greeter=$candidate
+		break
+	fi
+done
+if [ -z "$lxdm_greeter" ]; then
+	echo "No se encontró el greeter de LXDM; revise la instalación del paquete lxdm."
+	exit 1
+fi
+sudo sed -i "s|^greeter=.*|greeter=$lxdm_greeter|" /etc/lxdm/lxdm.conf
+
 Ajusta sudo en scripts de i3 si usaban wheel en vez de sudo
 
 if [ -d ~/.config/i3/scripts ]; then
@@ -408,7 +422,12 @@ fi
 echo "Activando servicios systemd..."
 sudo systemctl daemon-reload
 sudo systemctl enable NetworkManager
-sudo systemctl enable lxdm
+sudo systemctl set-default graphical.target
+if ! sudo systemctl enable --now lxdm; then
+	echo "No se pudo habilitar o iniciar LXDM. Estado del servicio:"
+	sudo systemctl status lxdm --no-pager || true
+	 exit 1
+fi
 sudo systemctl enable tlp
 sudo systemctl enable thermald
 sudo systemctl enable systemd-timesyncd
