@@ -7,5 +7,5 @@ BLUR="7x7"
 
 $SCREENSHOT
 convert $PICTURE -blur $BLUR $PICTURE
-i3lock -i $PICTURE
+i3lock -n -i $PICTURE
 rm $PICTURE

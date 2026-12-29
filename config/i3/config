@@ -406,8 +406,8 @@ exec --no-startup-id ~/Scripts/cambiofondo
 
 # set powersavings for display:
 ##exec --no-startup-id xset s 480 dpms 600 600 600
-xset s 600
-xss-lock -- i3lock -n &
+exec --no-startup-id xset s 600
+exec --no-startup-id xss-lock -- ~/.config/i3/scripts/blur-lock
 
 # disable power saving (for example if using xscreensaver)
 #exec --no-startup-id xset -dpms

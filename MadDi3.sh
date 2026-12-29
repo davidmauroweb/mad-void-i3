@@ -264,7 +264,7 @@ base_pkgs=(
 	intel-microcode firmware-linux firmware-iwlwifi firmware-sof-signed
 	intel-media-va-driver-non-free vainfo
 	brightnessctl xserver-xorg-input-libinput bolt fwupd nvme-cli smartmontools
-	xorg xinit lxdm mousepad xarchiver lxpolkit
+	xorg xinit x11-xserver-utils lxdm mousepad xarchiver lxpolkit
 	i3-wm i3blocks i3lock i3status rofi dunst imagemagick feh
 	fonts-font-awesome fonts-noto-core fonts-noto-color-emoji
 	alsa-utils pipewire pipewire-audio pipewire-pulse wireplumber libspa-0.2-bluetooth
