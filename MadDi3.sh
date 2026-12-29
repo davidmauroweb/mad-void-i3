@@ -257,6 +257,7 @@ if ! sudo apt-get update && sudo apt-get upgrade -y; then
 fi
 
 echo "Instalando paquetes base, escritorio y soporte del EliteBook..."
+echo "lxdm shared/default-x-display-manager select lxdm" | sudo debconf-set-selections
 base_pkgs=(
 	at-spi2-core xdg-user-dirs network-manager network-manager-gnome gvfs
 	7zip nano htop fastfetch lm-sensors
@@ -422,8 +423,12 @@ fi
 echo "Activando servicios systemd..."
 sudo systemctl daemon-reload
 sudo systemctl enable NetworkManager
+if ! sudo dpkg-reconfigure -f noninteractive lxdm; then
+	echo "No se pudo seleccionar LXDM como gestor de pantalla predeterminado."
+	exit 1
+fi
 sudo systemctl set-default graphical.target
-if ! sudo systemctl enable --now lxdm; then
+if ! sudo systemctl enable --now lxdm.service; then
 	echo "No se pudo habilitar o iniciar LXDM. Estado del servicio:"
 	sudo systemctl status lxdm --no-pager || true
 	 exit 1
